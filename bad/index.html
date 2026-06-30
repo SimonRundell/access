@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- BAD SITE – Login page. Deliberately inaccessible for teaching purposes. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduLearn Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Issue #8: navigation is a plain div, not a <nav> landmark -->
+  <div class="navbar">
+    <!-- Issue #3: logo image has no alt text -->
+    <img class="logo" src="https://picsum.photos/seed/logoschool/36/36" alt="">
+    <!-- Issue #5: decorative cursive font -->
+    <div class="site-title">EduLearn Portal</div>
+    <a href="index.html">Home</a>
+    <a href="#">About</a>
+    <a href="#">Help</a>
+  </div>
+
+  <!-- Issue #8: main content is an unsemantic div, no <main> landmark -->
+  <div class="login-wrapper">
+
+    <!-- Issue #3: hero image has empty alt -->
+    <img class="login-hero" src="https://picsum.photos/seed/classroomhero/720/220" alt="">
+
+    <!-- Issue #5: decorative cursive font heading -->
+    <h1>Welcome Back</h1>
+    <p class="tagline low-contrast">Sign in to access your learning dashboard</p>
+
+    <!-- Issue #2: form uses no <label> elements; placeholders only -->
+    <!-- Issue #9: no skip link before this navigation block -->
+    <form action="dashboard.html" method="get">
+
+      <!-- No <label for="username"> element -->
+      <input
+        class="placeholder-only"
+        type="text"
+        id="username"
+        name="username"
+        placeholder="Username or email address"
+        autocomplete="off"
+      >
+
+      <!-- No <label for="password"> element -->
+      <input
+        class="placeholder-only"
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Password"
+        autocomplete="off"
+      >
+
+      <!-- Issue #1: button has poor colour contrast (~2.5:1) -->
+      <!-- Issue #4: no focus ring (set globally in CSS) -->
+      <button type="submit" class="login-btn">Sign In</button>
+
+    </form>
+
+    <!-- Issue #10: tiny click target, extremely small text -->
+    <!-- Issue #1: very low contrast text -->
+    <span class="forgot-link low-contrast">Forgot your password?</span>
+
+  </div>
+
+  <!-- Issue #8: footer is unsemantic -->
+  <div style="font-size:8px;color:#ddd;text-align:center;padding:6px;border-top:1px solid #f0f0f0;">
+    &copy; 2026 EduTech Solutions &nbsp;|&nbsp; Privacy Policy &nbsp;|&nbsp; Terms of Use
+  </div>
+
+  <script src="overlay.js"></script>
+</body>
+</html>

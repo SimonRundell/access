@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<!-- GOOD SITE – Dashboard page. Accessible, meeting WCAG 2.2 AA. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduLearn Portal – Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Fix #9: skip link always first -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Fix #8: semantic <nav> with aria-label -->
+  <nav class="navbar" aria-label="Main navigation">
+    <!-- Fix #3: descriptive alt text -->
+    <img class="logo"
+         src="https://picsum.photos/seed/logoschool/40/40"
+         alt="EduLearn Portal – school crest">
+    <a class="site-title" href="index.html">EduLearn Portal</a>
+    <!-- Fix #4: focus-visible rings in CSS; Fix #10: 44px-tall targets -->
+    <a href="index.html">Home</a>
+    <a href="#">My Courses</a>
+    <a href="#">Assignments</a>
+    <a href="#">Messages</a>
+    <a href="#">Calendar</a>
+    <a href="#">Resources</a>
+    <a href="#">Profile</a>
+    <a href="#">Log Out</a>
+  </nav>
+
+  <!-- Fix #6: static announcement bar, no auto-scroll -->
+  <!-- Fix #8: aria-live="polite" so screen readers catch updates -->
+  <div class="announce-bar" role="region" aria-label="Announcements" aria-live="polite">
+    <strong>📢 Upcoming:</strong> Assignment 3 due Friday 4 July &nbsp;·&nbsp;
+    New resources in Unit 2 &nbsp;·&nbsp; IT Systems unavailable Saturday 10:00–12:00
+  </div>
+
+  <!-- Fix #8: semantic <main> landmark -->
+  <main id="main-content">
+    <div class="dash-wrapper">
+
+      <!-- PRIMARY CONTENT COLUMN -->
+      <div>
+
+        <!-- Fix #5: proper <h1> in clear sans-serif -->
+        <h1 style="font-size:1.4rem;margin-bottom:20px;color:#111827;">
+          Welcome back, Jordan
+        </h1>
+
+        <!-- MY COURSES -->
+        <!-- Fix #8: <section> with <h2> -->
+        <section aria-labelledby="courses-heading">
+          <h2 class="section-title" id="courses-heading">My Courses</h2>
+          <div class="course-grid">
+
+            <article class="course-card" aria-label="Mathematics A-Level">
+              <!-- Fix #3: descriptive alt text -->
+              <img src="https://picsum.photos/seed/mathscourse/400/70"
+                   alt="Equations and graphs on a whiteboard">
+              <div class="course-card-body">
+                <h3>Mathematics A-Level</h3>
+                <!-- Fix #7: colour + icon + text status -->
+                <span class="status-badge on-track" aria-label="Status: On Track">
+                  ✓ On Track
+                </span>
+                <div class="progress-outer" role="progressbar"
+                     aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"
+                     aria-label="68% complete">
+                  <div class="progress-inner" style="width:68%"></div>
+                </div>
+                <span class="progress-label">68% complete</span>
+              </div>
+            </article>
+
+            <article class="course-card" aria-label="English Literature">
+              <img src="https://picsum.photos/seed/engcourse/400/70"
+                   alt="Open books on a wooden desk">
+              <div class="course-card-body">
+                <h3>English Literature</h3>
+                <span class="status-badge needs-att" aria-label="Status: Needs Attention">
+                  ⚠ Needs Attention
+                </span>
+                <div class="progress-outer" role="progressbar"
+                     aria-valuenow="45" aria-valuemin="0" aria-valuemax="100"
+                     aria-label="45% complete">
+                  <div class="progress-inner" style="width:45%"></div>
+                </div>
+                <span class="progress-label">45% complete</span>
+              </div>
+            </article>
+
+            <article class="course-card" aria-label="Biology GCSE">
+              <img src="https://picsum.photos/seed/scicourse/400/70"
+                   alt="Microscope and laboratory equipment">
+              <div class="course-card-body">
+                <h3>Biology GCSE</h3>
+                <span class="status-badge behind" aria-label="Status: Behind">
+                  ✕ Behind
+                </span>
+                <div class="progress-outer" role="progressbar"
+                     aria-valuenow="22" aria-valuemin="0" aria-valuemax="100"
+                     aria-label="22% complete">
+                  <div class="progress-inner" style="width:22%"></div>
+                </div>
+                <span class="progress-label">22% complete</span>
+              </div>
+            </article>
+
+            <article class="course-card" aria-label="History BTEC">
+              <img src="https://picsum.photos/seed/historycourse/400/70"
+                   alt="Historical documents and maps">
+              <div class="course-card-body">
+                <h3>History BTEC</h3>
+                <span class="status-badge on-track" aria-label="Status: On Track">
+                  ✓ On Track
+                </span>
+                <div class="progress-outer" role="progressbar"
+                     aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"
+                     aria-label="80% complete">
+                  <div class="progress-inner" style="width:80%"></div>
+                </div>
+                <span class="progress-label">80% complete</span>
+              </div>
+            </article>
+
+            <article class="course-card" aria-label="Art and Design">
+              <img src="https://picsum.photos/seed/artcourse/400/70"
+                   alt="Paint brushes and colourful artwork">
+              <div class="course-card-body">
+                <h3>Art &amp; Design</h3>
+                <span class="status-badge needs-att" aria-label="Status: Needs Attention">
+                  ⚠ Needs Attention
+                </span>
+                <div class="progress-outer" role="progressbar"
+                     aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"
+                     aria-label="50% complete">
+                  <div class="progress-inner" style="width:50%"></div>
+                </div>
+                <span class="progress-label">50% complete</span>
+              </div>
+            </article>
+
+            <article class="course-card" aria-label="Digital IT T-Level">
+              <img src="https://picsum.photos/seed/itcourse/400/70"
+                   alt="Laptop showing code on a desk">
+              <div class="course-card-body">
+                <h3>Digital IT T-Level</h3>
+                <span class="status-badge on-track" aria-label="Status: On Track">
+                  ✓ On Track
+                </span>
+                <div class="progress-outer" role="progressbar"
+                     aria-valuenow="73" aria-valuemin="0" aria-valuemax="100"
+                     aria-label="73% complete">
+                  <div class="progress-inner" style="width:73%"></div>
+                </div>
+                <span class="progress-label">73% complete</span>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- RECENT ACTIVITY -->
+        <!-- Fix #6: structured list instead of wall of text -->
+        <section aria-labelledby="activity-heading">
+          <h2 class="section-title" id="activity-heading">Recent Activity</h2>
+          <ul class="activity-list">
+            <li>
+              <span class="time">Tue 01 Jul<br>09:14</span>
+              <span>You submitted <strong>Unit 2 Essay Draft</strong> for English Literature</span>
+            </li>
+            <li>
+              <span class="time">Tue 01 Jul<br>08:50</span>
+              <span>New resource: <strong>Algebra Revision Pack 3</strong> in Mathematics A-Level</span>
+            </li>
+            <li>
+              <span class="time">Mon 30 Jun<br>15:30</span>
+              <span>Teacher commented on your <strong>Biology Lab Report</strong>: "Good start, needs more analysis"</span>
+            </li>
+            <li>
+              <span class="time">Mon 30 Jun<br>12:00</span>
+              <span><strong>Quiz 3 marked:</strong> 14/20 in Mathematics A-Level</span>
+            </li>
+            <li>
+              <span class="time">Mon 30 Jun<br>10:15</span>
+              <span>New assignment: <strong>Act 3 Scene Analysis</strong> due 07 Jul – English Literature</span>
+            </li>
+            <li>
+              <span class="time">Fri 27 Jun<br>16:00</span>
+              <span>Group task formed: <strong>History source analysis</strong> (5 members)</span>
+            </li>
+            <li>
+              <span class="time">Thu 26 Jun<br>09:00</span>
+              <span>Achievement unlocked: <strong>7-day streak</strong> 🏆</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- TIMETABLE -->
+        <!-- Fix #8: proper <table> with <caption> and scope attributes -->
+        <section aria-labelledby="timetable-heading">
+          <h2 class="section-title" id="timetable-heading">This Week's Timetable</h2>
+          <table class="timetable">
+            <caption class="section-title" style="border:none;">Weekly Schedule</caption>
+            <thead>
+              <tr>
+                <th scope="col">Monday</th>
+                <th scope="col">Tuesday</th>
+                <th scope="col">Wednesday</th>
+                <th scope="col">Thursday</th>
+                <th scope="col">Friday</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Maths<br><small>09:00</small></td>
+                <td>English<br><small>09:00</small></td>
+                <td>Biology<br><small>09:00</small></td>
+                <td>History<br><small>09:00</small></td>
+                <td>IT<br><small>09:00</small></td>
+              </tr>
+              <tr>
+                <td>Art<br><small>11:00</small></td>
+                <td>Maths<br><small>11:00</small></td>
+                <td>English<br><small>11:00</small></td>
+                <td>Biology<br><small>11:00</small></td>
+                <td>History<br><small>11:00</small></td>
+              </tr>
+              <tr>
+                <td>—</td>
+                <td>IT<br><small>14:00</small></td>
+                <td>Art<br><small>14:00</small></td>
+                <td>Maths<br><small>14:00</small></td>
+                <td>English<br><small>14:00</small></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+      </div><!-- end primary column -->
+
+      <!-- SIDEBAR -->
+      <!-- Fix #8: semantic <aside> landmark -->
+      <aside aria-label="Supporting information">
+
+        <!-- Fix #10: sidebar links have 44px min-height via .sidebar-link -->
+        <div class="sidebar-widget">
+          <h2>Quick Links</h2>
+          <a class="sidebar-link" href="#">📋 My Assignments</a>
+          <a class="sidebar-link" href="#">📚 Course Library</a>
+          <a class="sidebar-link" href="#">📅 Timetable</a>
+          <a class="sidebar-link" href="#">📝 My Notes</a>
+          <!-- Fix #5/10: "Messages (3 unread)" – descriptive link text -->
+          <a class="sidebar-link" href="#" aria-label="Messages, 3 unread">
+            💬 Messages <span aria-hidden="true">(3)</span>
+          </a>
+          <a class="sidebar-link" href="#">🏆 Achievements</a>
+          <a class="sidebar-link" href="#">📊 My Progress</a>
+        </div>
+
+        <!-- Fix #7: deadlines use colour + text label -->
+        <div class="sidebar-widget">
+          <h2>Upcoming Deadlines</h2>
+          <div class="deadline-item">
+            <!-- Fix #7: urgency badge has text, not just colour -->
+            <span class="urgency urgent" aria-label="Urgent">Urgent</span>
+            Essay draft – 02 Jul
+          </div>
+          <div class="deadline-item">
+            <span class="urgency upcoming" aria-label="Upcoming">Soon</span>
+            Quiz 4 – 05 Jul
+          </div>
+          <div class="deadline-item">
+            <span class="urgency ok" aria-label="On time">OK</span>
+            Group task – 10 Jul
+          </div>
+          <div class="deadline-item">
+            <span class="urgency urgent" aria-label="Urgent">Urgent</span>
+            Unit 3 test – 12 Jul
+          </div>
+          <div class="deadline-item">
+            <span class="urgency upcoming" aria-label="Upcoming">Soon</span>
+            Reflection log – 15 Jul
+          </div>
+        </div>
+
+        <!-- Fix #7: grade list uses text grades, not colour dots alone -->
+        <div class="sidebar-widget">
+          <h2>My Grades</h2>
+          <div class="grade-item">
+            <span>Mathematics</span>
+            <span class="grade-val" style="color:#166534;">A</span>
+          </div>
+          <div class="grade-item">
+            <span>English</span>
+            <span class="grade-val" style="color:#713f12;">C</span>
+          </div>
+          <div class="grade-item">
+            <span>Biology</span>
+            <span class="grade-val" style="color:#7f1d1d;">D</span>
+          </div>
+          <div class="grade-item">
+            <span>History</span>
+            <span class="grade-val" style="color:#166534;">B</span>
+          </div>
+          <div class="grade-item">
+            <span>IT</span>
+            <span class="grade-val" style="color:#166534;">A*</span>
+          </div>
+          <div class="grade-item">
+            <span>Art</span>
+            <span class="grade-val" style="color:#166534;">B</span>
+          </div>
+        </div>
+
+        <!-- Fix #10: wellbeing buttons are large and have text labels -->
+        <div class="sidebar-widget">
+          <h2>How are you feeling today?</h2>
+          <!-- Fix #5/10: buttons have visible text labels and adequate size -->
+          <div class="wellbeing-buttons" role="group" aria-label="Wellbeing check-in">
+            <button class="wb-btn" aria-label="Happy" type="button">
+              😊<span class="wb-label">Happy</span>
+            </button>
+            <button class="wb-btn" aria-label="Okay" type="button">
+              😐<span class="wb-label">Okay</span>
+            </button>
+            <button class="wb-btn" aria-label="Worried" type="button">
+              😟<span class="wb-label">Worried</span>
+            </button>
+            <button class="wb-btn" aria-label="Upset" type="button">
+              😡<span class="wb-label">Upset</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Fix #3: resource image has alt text -->
+        <div class="sidebar-widget">
+          <h2>Resources</h2>
+          <img src="https://picsum.photos/seed/library/260/90"
+               alt="Rows of books in a school library"
+               style="width:100%;height:80px;object-fit:cover;border-radius:6px;display:block;margin-bottom:10px;">
+          <a class="sidebar-link" href="#">📄 Past Papers</a>
+          <a class="sidebar-link" href="#">📖 Textbook PDFs</a>
+          <a class="sidebar-link" href="#">🎥 Video Library</a>
+          <a class="sidebar-link" href="#">🔗 External Links</a>
+        </div>
+
+      </aside>
+
+    </div><!-- end dash-wrapper -->
+  </main>
+
+  <!-- Fix #8: semantic <footer> with readable text -->
+  <footer>
+    &copy; 2026 EduTech Solutions &nbsp;|&nbsp;
+    <a href="#">Privacy Policy</a> &nbsp;|&nbsp;
+    <a href="#">Terms of Use</a> &nbsp;|&nbsp;
+    <a href="#">Accessibility Statement</a>
+  </footer>
+
+  <script src="overlay.js"></script>
+</body>
+</html>

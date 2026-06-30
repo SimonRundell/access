@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<!-- BAD SITE – Dashboard page. Deliberately inaccessible for teaching purposes. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduLearn Portal – Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Issue #8: plain div nav, no landmark role, no aria-label -->
+  <!-- Issue #9: no skip-to-main-content link -->
+  <div class="navbar">
+    <img class="logo" src="https://picsum.photos/seed/logoschool/36/36" alt="">
+    <div class="site-title">EduLearn Portal</div>
+    <!-- Issue #4: no focus ring on any of these links -->
+    <!-- Issue #10: padding 2px – tiny click targets -->
+    <a href="index.html">Home</a>
+    <a href="#">My Courses</a>
+    <a href="#">Assignments</a>
+    <a href="#">Messages</a>
+    <a href="#">Calendar</a>
+    <a href="#">Resources</a>
+    <a href="#">Profile</a>
+    <a href="#">Help</a>
+    <a href="#">Log Out</a>
+  </div>
+
+  <!-- Issue #6: auto-scrolling announcement bar – no pause control, increases cognitive load -->
+  <!-- Issue #9: no ARIA live region so screen readers won't catch updates -->
+  <div class="marquee-bar">
+    <span class="marquee-inner">
+      📢 Assignment 3 due Friday 4th July &nbsp;·&nbsp;
+      New resources uploaded for Unit 2 &nbsp;·&nbsp;
+      Parent evening – Tuesday 8th July 18:00–20:00 &nbsp;·&nbsp;
+      IT Systems will be unavailable Saturday 10:00–12:00 &nbsp;·&nbsp;
+      Year 10 mock results now available in your profile &nbsp;·&nbsp;
+    </span>
+  </div>
+
+  <!-- Issue #6/8: no <main> landmark; three-column dense layout -->
+  <div class="dash-wrapper">
+
+    <!-- LEFT SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- Issue #8: heading is a styled div, not an <h> element -->
+      <div class="widget-title">Quick Links</div>
+      <div class="widget">
+        <!-- Issue #4: no focus ring, Issue #10: 1px padding = tiny target -->
+        <a class="quick-link low-contrast" href="#">📋 My Assignments</a>
+        <a class="quick-link low-contrast" href="#">📚 Course Library</a>
+        <a class="quick-link low-contrast" href="#">📅 Timetable</a>
+        <a class="quick-link low-contrast" href="#">📝 My Notes</a>
+        <a class="quick-link low-contrast" href="#">💬 Messages (3)</a>
+        <a class="quick-link low-contrast" href="#">🏆 Achievements</a>
+        <a class="quick-link low-contrast" href="#">📊 My Progress</a>
+        <a class="quick-link low-contrast" href="#">📂 Submitted Work</a>
+        <a class="quick-link low-contrast" href="#">🔔 Notifications</a>
+        <a class="quick-link low-contrast" href="#">⚙️ Settings</a>
+      </div>
+
+      <div class="widget-title">Upcoming Deadlines</div>
+      <div class="widget">
+        <div class="activity-row">
+          <!-- Issue #7: red dot with no text label -->
+          <span class="dot dot-red"></span> Essay draft – 02 Jul
+        </div>
+        <div class="activity-row">
+          <span class="dot dot-amber"></span> Quiz 4 – 05 Jul
+        </div>
+        <div class="activity-row">
+          <span class="dot dot-green"></span> Group task – 10 Jul
+        </div>
+        <div class="activity-row">
+          <span class="dot dot-red"></span> Unit 3 test – 12 Jul
+        </div>
+        <div class="activity-row">
+          <span class="dot dot-amber"></span> Reflection log – 15 Jul
+        </div>
+      </div>
+
+      <div class="widget-title">Contacts</div>
+      <div class="widget">
+        <div class="activity-row">Ms A. Patel – Form Tutor</div>
+        <div class="activity-row">Mr R. Singh – Maths</div>
+        <div class="activity-row">Mrs T. Clarke – English</div>
+        <div class="activity-row">Dr J. Okafor – Science</div>
+      </div>
+
+    </div><!-- end left sidebar -->
+
+    <!-- MAIN COLUMN -->
+    <div class="main-col">
+
+      <!-- Issue #8: div heading instead of <h1>/<h2> -->
+      <div class="section-heading">Welcome back, Jordan</div>
+
+      <!-- MY COURSES -->
+      <div class="section-heading" style="font-size:12px;margin-bottom:3px;">My Courses</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-bottom:8px;">
+
+        <div class="course-card">
+          <!-- Issue #3: no alt text -->
+          <img src="https://picsum.photos/seed/mathscourse/300/55" alt="">
+          <div class="course-card-body">
+            <!-- Issue #7: green dot only – no text saying "On Track" -->
+            <span class="dot dot-green"></span>Mathematics A-Level
+            <div class="progress-outer"><div class="progress-inner" style="width:68%"></div></div>
+            <span class="low-contrast">68% complete</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <img src="https://picsum.photos/seed/engcourse/300/55" alt="">
+          <div class="course-card-body">
+            <span class="dot dot-amber"></span>English Literature
+            <div class="progress-outer"><div class="progress-inner" style="width:45%"></div></div>
+            <span class="low-contrast">45% complete</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <img src="https://picsum.photos/seed/scicourse/300/55" alt="">
+          <div class="course-card-body">
+            <span class="dot dot-red"></span>Biology GCSE
+            <div class="progress-outer"><div class="progress-inner" style="width:22%"></div></div>
+            <span class="low-contrast">22% complete – behind</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <img src="https://picsum.photos/seed/historycourse/300/55" alt="">
+          <div class="course-card-body">
+            <span class="dot dot-green"></span>History BTEC
+            <div class="progress-outer"><div class="progress-inner" style="width:80%"></div></div>
+            <span class="low-contrast">80% complete</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <img src="https://picsum.photos/seed/artcourse/300/55" alt="">
+          <div class="course-card-body">
+            <span class="dot dot-amber"></span>Art &amp; Design
+            <div class="progress-outer"><div class="progress-inner" style="width:50%"></div></div>
+            <span class="low-contrast">50% complete</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <img src="https://picsum.photos/seed/itcourse/300/55" alt="">
+          <div class="course-card-body">
+            <span class="dot dot-green"></span>Digital IT T-Level
+            <div class="progress-outer"><div class="progress-inner" style="width:73%"></div></div>
+            <span class="low-contrast">73% complete</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RECENT ACTIVITY – wall of text, no structure -->
+      <div class="section-heading" style="font-size:12px;margin-bottom:3px;">Recent Activity</div>
+      <div style="margin-bottom:8px;">
+        <div class="activity-row">Tue 01 Jul 09:14 – You submitted "Unit 2 Essay Draft" for English Literature</div>
+        <div class="activity-row">Tue 01 Jul 08:50 – New resource uploaded: "Algebra Revision Pack 3" in Mathematics A-Level</div>
+        <div class="activity-row">Mon 30 Jun 15:30 – Teacher commented on your Biology Lab Report: "Good start, needs more analysis"</div>
+        <div class="activity-row">Mon 30 Jun 12:00 – Quiz 3 marked: 14/20 in Mathematics A-Level</div>
+        <div class="activity-row">Mon 30 Jun 10:15 – New assignment posted: "Act 3 Scene Analysis" due 07 Jul in English Literature</div>
+        <div class="activity-row">Fri 27 Jun 16:00 – Group task formed: History source analysis group (5 members)</div>
+        <div class="activity-row">Fri 27 Jun 11:30 – You attended live lesson: "Photosynthesis deep-dive" – Biology GCSE</div>
+        <div class="activity-row">Thu 26 Jun 14:00 – Digital IT T-Level Unit 3 resources released</div>
+        <div class="activity-row">Thu 26 Jun 09:00 – Achievement unlocked: "7-day streak" 🏆</div>
+        <div class="activity-row">Wed 25 Jun 13:45 – Feedback received for Art portfolio submission</div>
+      </div>
+
+      <!-- TIMETABLE TABLE – tiny, low contrast, no caption -->
+      <div class="section-heading" style="font-size:12px;margin-bottom:3px;">This Week's Timetable</div>
+      <table>
+        <!-- Issue #8: no <caption>, no scope attributes on th -->
+        <tr><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr>
+        <tr>
+          <td>Maths<br>09:00</td>
+          <td>English<br>09:00</td>
+          <td>Biology<br>09:00</td>
+          <td>History<br>09:00</td>
+          <td>IT<br>09:00</td>
+        </tr>
+        <tr>
+          <td>Art<br>11:00</td>
+          <td>Maths<br>11:00</td>
+          <td>English<br>11:00</td>
+          <td>Biology<br>11:00</td>
+          <td>History<br>11:00</td>
+        </tr>
+        <tr>
+          <td>–</td>
+          <td>IT<br>14:00</td>
+          <td>Art<br>14:00</td>
+          <td>Maths<br>14:00</td>
+          <td>English<br>14:00</td>
+        </tr>
+      </table>
+
+    </div><!-- end main col -->
+
+    <!-- RIGHT SIDEBAR -->
+    <div class="sidebar">
+
+      <div class="widget-title">Messages</div>
+      <div class="widget">
+        <div class="activity-row"><b style="color:#bbb;">Ms Patel</b><br>Don't forget the careers fair this Thursday in the main hall.</div>
+        <div class="activity-row"><b style="color:#bbb;">Mr Singh</b><br>Your algebra test has been marked – check your results.</div>
+        <div class="activity-row"><b style="color:#bbb;">System</b><br>New resources added to Biology GCSE – Unit 4.</div>
+      </div>
+
+      <div class="widget-title">My Grades</div>
+      <div class="widget">
+        <div class="activity-row">
+          <!-- Issue #7: colour-only grade banding -->
+          <span class="dot dot-green"></span>Maths: A
+        </div>
+        <div class="activity-row"><span class="dot dot-amber"></span>English: C</div>
+        <div class="activity-row"><span class="dot dot-red"></span>Biology: D</div>
+        <div class="activity-row"><span class="dot dot-green"></span>History: B</div>
+        <div class="activity-row"><span class="dot dot-green"></span>IT: A*</div>
+        <div class="activity-row"><span class="dot dot-amber"></span>Art: B</div>
+      </div>
+
+      <div class="widget-title">Resources</div>
+      <div class="widget">
+        <!-- Issue #3: image with empty alt -->
+        <img src="https://picsum.photos/seed/library/155/70" alt="" style="width:100%;height:50px;object-fit:cover;display:block;margin-bottom:3px;">
+        <a class="quick-link" href="#">📄 Past Papers</a>
+        <a class="quick-link" href="#">📖 Textbook PDFs</a>
+        <a class="quick-link" href="#">🎥 Video Library</a>
+        <a class="quick-link" href="#">🔗 External Links</a>
+      </div>
+
+      <div class="widget-title">Wellbeing</div>
+      <div class="widget">
+        <div class="activity-row">How are you feeling today?</div>
+        <!-- Issue #10: tiny emoji buttons, no labels -->
+        <div style="font-size:16px;margin-top:3px;letter-spacing:4px;">
+          😊 😐 😟 😡
+        </div>
+      </div>
+
+    </div><!-- end right sidebar -->
+
+  </div><!-- end dash-wrapper -->
+
+  <footer style="font-size:8px;color:#ddd;text-align:center;padding:6px;border-top:1px solid #f0f0f0;">
+    &copy; 2026 EduTech Solutions &nbsp;|&nbsp; Privacy Policy &nbsp;|&nbsp; Terms of Use &nbsp;|&nbsp; Accessibility Statement
+  </footer>
+
+  <script src="overlay.js"></script>
+</body>
+</html>

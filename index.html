@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessibility Demo – EduTech LMS</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Trebuchet MS', Arial, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .logo-icon {
+      width: 52px;
+      height: 52px;
+      background: #6366f1;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 1rem;
+      margin-bottom: 3rem;
+      max-width: 560px;
+      line-height: 1.6;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      max-width: 860px;
+      width: 100%;
+    }
+
+    .card {
+      background: #1e293b;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      transition: border-color 0.2s, transform 0.2s;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .card:hover { transform: translateY(-4px); }
+    .card:focus { outline: 3px solid #6366f1; outline-offset: 4px; }
+
+    .card.bad { border-color: #7f1d1d; }
+    .card.bad:hover { border-color: #ef4444; }
+    .card.good { border-color: #14532d; }
+    .card.good:hover { border-color: #22c55e; }
+
+    .card-banner {
+      padding: 1.5rem 1.5rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .card.bad .card-banner { background: #450a0a; }
+    .card.good .card-banner { background: #052e16; }
+
+    .badge {
+      font-size: 1.8rem;
+    }
+
+    .card-banner h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .card.bad .card-banner h2 { color: #fca5a5; }
+    .card.good .card-banner h2 { color: #86efac; }
+
+    .card-body {
+      padding: 1.25rem 1.5rem 1.5rem;
+    }
+
+    .card-body p {
+      font-size: 0.88rem;
+      color: #94a3b8;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    .card.bad .tag { background: #7f1d1d; color: #fca5a5; }
+    .card.good .tag { background: #14532d; color: #86efac; }
+
+    .go-btn {
+      display: inline-block;
+      padding: 0.6rem 1.4rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .card.bad .go-btn { background: #dc2626; color: white; }
+    .card.good .go-btn { background: #16a34a; color: white; }
+
+    .wcag-note {
+      margin-top: 2.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #475569;
+    }
+
+    @media (max-width: 600px) {
+      .cards { grid-template-columns: 1fr; }
+      h1 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="logo-row">
+    <div class="logo-icon">🎓</div>
+    <h1>EduTech LMS – Accessibility Demo</h1>
+  </div>
+  <p class="subtitle">
+    Two versions of the same learning management system. The first demonstrates common accessibility
+    failures; the second shows how the same interface can be redesigned to meet WCAG 2.2 standards.
+  </p>
+
+  <div class="cards">
+
+    <a class="card bad" href="bad/index.html">
+      <div class="card-banner">
+        <span class="badge">⚠️</span>
+        <h2>Inaccessible Version</h2>
+      </div>
+      <div class="card-body">
+        <p>This version of the LMS contains ten deliberate accessibility failures across the login
+           and dashboard pages. Use the red audit panel to identify each issue and the WCAG criterion
+           it violates.</p>
+        <div class="tag-list">
+          <span class="tag">Poor contrast</span>
+          <span class="tag">No labels</span>
+          <span class="tag">No keyboard nav</span>
+          <span class="tag">Dyslexia unfriendly</span>
+          <span class="tag">Cognitive overload</span>
+        </div>
+        <span class="go-btn">View inaccessible site →</span>
+      </div>
+    </a>
+
+    <a class="card good" href="good/index.html">
+      <div class="card-banner">
+        <span class="badge">✅</span>
+        <h2>Accessible Version</h2>
+      </div>
+      <div class="card-body">
+        <p>The same site redesigned to WCAG 2.2 AA standard. Use the green audit panel to see
+           exactly what was changed, why it matters, and which WCAG success criterion each
+           improvement satisfies.</p>
+        <div class="tag-list">
+          <span class="tag">AA contrast</span>
+          <span class="tag">Proper labels</span>
+          <span class="tag">Keyboard nav</span>
+          <span class="tag">Dyslexia friendly</span>
+          <span class="tag">Clear layout</span>
+        </div>
+        <span class="go-btn">View accessible site →</span>
+      </div>
+    </a>
+
+  </div>
+
+  <p class="wcag-note">
+    Accessibility criteria reference: WCAG 2.2 – Web Content Accessibility Guidelines |
+    EduTech Solutions – for educational demonstration purposes only
+  </p>
+
+</body>
+</html>

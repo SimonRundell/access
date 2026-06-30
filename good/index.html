@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- GOOD SITE – Login page. Accessible, meeting WCAG 2.2 AA. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduLearn Portal – Sign In</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Fix #9: skip link is the very first focusable element -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Fix #8: semantic <nav> with aria-label -->
+  <nav class="navbar" aria-label="Main navigation">
+    <!-- Fix #3: logo has descriptive alt text -->
+    <img class="logo"
+         src="https://picsum.photos/seed/logoschool/40/40"
+         alt="EduLearn Portal – school crest">
+    <a class="site-title" href="index.html">EduLearn Portal</a>
+    <!-- Fix #4: focus rings visible via :focus-visible in CSS -->
+    <!-- Fix #10: padding: 10px 12px gives adequate target size -->
+    <a href="index.html">Home</a>
+    <a href="#">About</a>
+    <a href="#">Help</a>
+  </nav>
+
+  <!-- Fix #8: <main> landmark with id for skip link target -->
+  <main id="main-content">
+
+    <div class="login-wrapper">
+
+      <!-- Fix #3: hero image with descriptive alt text -->
+      <img class="login-hero"
+           src="https://picsum.photos/seed/classroomhero/720/220"
+           alt="Students working at computers in a bright modern classroom">
+
+      <!-- Fix #5: clear sans-serif heading in a proper <h1> -->
+      <h1>Welcome back</h1>
+      <p class="tagline">Sign in to access your learning dashboard</p>
+
+      <form action="dashboard.html" method="get" novalidate>
+
+        <!-- Fix #2: visible <label> above each input, linked via for/id -->
+        <div class="form-group">
+          <label for="username">Username or email address</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            autocomplete="username"
+            spellcheck="false"
+            aria-required="true"
+          >
+        </div>
+
+        <!-- Fix #2: password label always visible; Fix #10: show/hide toggle -->
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-row">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              autocomplete="current-password"
+              aria-required="true"
+            >
+            <!-- Fix #10: toggle button with aria-label and adequate size -->
+            <button type="button" class="show-pwd" id="togglePwd"
+                    aria-label="Show password" aria-controls="password">
+              Show
+            </button>
+          </div>
+        </div>
+
+        <!-- Fix #1: high-contrast button; Fix #10: min-height 48px -->
+        <button type="submit" class="login-btn">Sign In</button>
+
+      </form>
+
+      <!-- Fix #10: adequate padding for click target; Fix #1: visible colour -->
+      <a class="forgot-link" href="#">Forgot your password?</a>
+
+    </div>
+
+  </main>
+
+  <!-- Fix #8: semantic <footer> -->
+  <footer>
+    &copy; 2026 EduTech Solutions &nbsp;|&nbsp;
+    <a href="#">Privacy Policy</a> &nbsp;|&nbsp;
+    <a href="#">Terms of Use</a>
+  </footer>
+
+  <script>
+    /* Show/hide password toggle */
+    document.getElementById('togglePwd').addEventListener('click', function () {
+      const pwd = document.getElementById('password');
+      const isHidden = pwd.type === 'password';
+      pwd.type = isHidden ? 'text' : 'password';
+      this.textContent = isHidden ? 'Hide' : 'Show';
+      this.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+    });
+  </script>
+
+  <script src="overlay.js"></script>
+</body>
+</html>
